@@ -1,0 +1,3 @@
+/* Classes are looked for in src/ and index.html only, not in the zsign submodule. */
+@import 'tailwindcss' source('./');
+@source '../index.html';

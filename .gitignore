@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Fetched or built by `bun run build:wasm`
+.toolchain/
+.build/
+src/zsign/zsign.wasm
+
+# Signing material and apps: never commit these
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.ipa
+!test/fixtures/demo.ipa
+
+# zsign's own cache and debug output
+.zsign_cache/
+.zsign_debug/
+
+# Local files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea/
+.vscode/

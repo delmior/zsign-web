@@ -1,0 +1,25 @@
+# zsign web
+
+> A free web page that signs iOS apps (IPA files) with the user's own certificate. zsign is compiled to WebAssembly and runs in the browser, so the certificate, password and app are never uploaded.
+
+- Address: https://sign.delmior.com/
+- Input: an .ipa file, a .p12 certificate with its password, and one or more .mobileprovision profiles
+- Output: a signed .ipa file to download
+- Works on macOS, Windows and Linux. No Mac and no installation needed
+- Browsers: Safari 16.4, Chrome 111, Firefox 128 or newer
+- Price: free, no account
+- Can also change the bundle ID, name and version, inject and remove dylibs, and remove app extensions
+
+## Limits
+
+- Does not provide certificates. The user needs their own, for example from the Apple Developer Program
+- Does not install apps on a device
+- Does not check whether a certificate has been revoked
+- Cannot re-sign encrypted apps downloaded from the App Store
+- The unpacked app has to fit in memory, so apps of several gigabytes may fail
+
+## Links
+
+- [Sign an IPA file](https://sign.delmior.com/): the signer, instructions, and questions and answers
+- [Source code](https://github.com/delmior/zsign-web): the web page, the WebAssembly build and a command line tool
+- [zsign](https://github.com/zhlynn/zsign): the original tool by zhlynn. zsign web is an unofficial web version
