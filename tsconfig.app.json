@@ -7,5 +7,5 @@
     "jsx": "react-jsx"
   },
   "include": ["src"],
-  "exclude": ["src/worker.ts", "src/zsign/blob-file.ts"]
+  "exclude": ["src/worker.ts", "src/sw.ts", "src/zsign/blob-file.ts"]
 }

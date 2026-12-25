@@ -15,6 +15,11 @@ const questions: { question: string; answer: ReactNode }[] = [
       'Yes. Signing happens in the browser, so Windows and Linux work too. You need a .p12 certificate and a provisioning profile that were made earlier.',
   },
   {
+    question: 'Does it work offline?',
+    answer:
+      'Yes. After the first visit the site is saved in your browser, about 3 MB. It then opens and signs apps without the internet. The browser may delete the saved copy if you do not visit for a long time.',
+  },
+  {
     question: 'Does it give me a certificate?',
     answer:
       'No. Use your own from the Apple Developer Program or from your company. Be careful with free certificates from the internet: Apple often revokes them, and apps signed with them stop opening.',
@@ -78,8 +83,8 @@ export function Guide() {
           you to upload both. Here they stay on your device: zsign is compiled to WebAssembly and runs inside the page.
         </p>
         <p>
-          You can check this yourself. Open the Network tab of your browser’s developer tools and sign an app: the page
-          only loads its own code.
+          You can check this yourself. Wait until “Ready to work offline” appears at the top, turn off the internet and
+          sign an app. It still works, because nothing has to be sent.
         </p>
       </Section>
 

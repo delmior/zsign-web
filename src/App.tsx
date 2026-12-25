@@ -2,6 +2,7 @@ import { useState, type ComponentProps, type SubmitEvent } from 'react';
 import { Guide, REPOSITORY } from './Guide.tsx';
 import { buildJob } from './job.ts';
 import { levelColor, LogView, useLog } from './Log.tsx';
+import { useOfflineReady } from './offline.ts';
 import { signIpa } from './signer.ts';
 
 type Status =
@@ -19,6 +20,7 @@ export function App() {
   const [adhoc, setAdhoc] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const log = useLog();
+  const offlineReady = useOfflineReady();
 
   async function sign(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -45,7 +47,12 @@ export function App() {
   return (
     <main className="mx-auto max-w-2xl px-4 pt-8 pb-16">
       <header className="mb-6 flex items-center justify-between">
-        <p className="font-semibold text-blue-700 dark:text-blue-400">zsign web</p>
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <p className="font-semibold text-blue-700 dark:text-blue-400">zsign web</p>
+          <p role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
+            {offlineReady && 'Ready to work offline'}
+          </p>
+        </div>
         <a
           href={REPOSITORY}
           className="flex items-center gap-2 rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-zinc-700 dark:hover:bg-zinc-800"

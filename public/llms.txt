@@ -8,6 +8,7 @@
 - Works on macOS, Windows and Linux. No Mac and no installation needed
 - Browsers: Safari 16.4, Chrome 111, Firefox 128 or newer
 - Price: free, no account
+- Works offline after the first visit
 - Can also change the bundle ID, name and version, inject and remove dylibs, and remove app extensions
 
 ## Limits

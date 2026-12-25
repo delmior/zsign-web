@@ -51,6 +51,7 @@ bun run zsign -h                         # all options
 `zsign.wasm` is a regular WASI (preview 1) command. `src/zsign/wasi.ts` implements the system calls it needs on top of a small file system interface:
 
 - In the browser each run gets its own web worker. The IPA is read from disk in pieces, and everything else is kept in memory.
+- A service worker (`src/sw.ts`) saves the built site on the first visit, so it opens and signs offline. The page itself is loaded from the network when there is one, so updates show up at once. `bun run dev` has no service worker, use `bun run build && bun run preview` to try it.
 - On the command line zsign works with the real files, but unpacks apps in memory.
 
 | Path | Contents |

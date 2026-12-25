@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
@@ -37,8 +40,43 @@ const prerender: Plugin = {
   },
 };
 
+/** Gives the service worker the list of files to save, and a version that changes together with any of them. */
+const precache: Plugin = {
+  name: 'precache',
+  apply: 'build',
+  writeBundle: {
+    order: 'post',
+    async handler({ dir = 'dist' }) {
+      const worker = path.join(dir, 'sw.js');
+      const assets = (await readdir(path.join(dir, 'assets'))).sort().map((name) => `assets/${name}`);
+      const files = ['index.html', 'icon.svg', 'apple-touch-icon.png', ...assets];
+      const hash = createHash('sha256').update(await readFile(worker));
+      for (const file of files) hash.update(file).update(await readFile(path.join(dir, file)));
+      const list = {
+        version: hash.digest('hex').slice(0, 16),
+        files: files.map((file) => (file === 'index.html' ? './' : file)),
+      };
+      await writeFile(worker, `const PRECACHE=${JSON.stringify(list)};\n${await readFile(worker, 'utf8')}`);
+    },
+  },
+};
+
 export default defineConfig({
   base: './', // works from any folder of a static host
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] }), tailwindcss(), prerender, contentSecurityPolicy],
+  plugins: [
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
+    tailwindcss(),
+    prerender,
+    contentSecurityPolicy,
+    precache,
+  ],
   worker: { format: 'es' },
+  build: {
+    rolldownOptions: {
+      input: { index: 'index.html', sw: 'src/sw.ts' },
+      // The service worker needs a fixed address in the root of the site.
+      output: { entryFileNames: ({ name }) => (name === 'sw' ? 'sw.js' : 'assets/[name]-[hash].js') },
+    },
+  },
 });
