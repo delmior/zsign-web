@@ -97,6 +97,8 @@ Enable Pages once in the repository: **Settings → Pages → Build and deployme
 
 `zsign.wasm` is attached to each run as an artifact.
 
-## Licenses
+## License
 
-zsign is distributed under the MIT license and OpenSSL under the Apache License 2.0. Both are part of `zsign.wasm`.
+The code in this repository is distributed under the [MIT license](LICENSE).
+
+`zsign.wasm` also contains zsign, distributed under the MIT license, and OpenSSL, distributed under the Apache License 2.0.
