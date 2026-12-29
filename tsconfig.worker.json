@@ -5,5 +5,5 @@
     "lib": ["ES2023", "WebWorker"],
     "types": []
   },
-  "include": ["src/worker.ts", "src/sw.ts"]
+  "include": ["src/worker.ts"]
 }
