@@ -3,8 +3,7 @@
   "compilerOptions": {
     "tsBuildInfoFile": "node_modules/.tmp/bun.tsbuildinfo",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "types": ["bun"],
-    "jsx": "react-jsx"
+    "types": ["bun"]
   },
   "include": ["cli", "test", "vite.config.ts"]
 }

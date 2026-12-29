@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { createEffect, createSignal, For, onCleanup, Show } from 'solid-js';
 import type { LogLevel, LogLine } from './zsign/log.ts';
 
 const FLUSH_MS = 100;
@@ -11,47 +11,51 @@ export const levelColor: Record<LogLevel, string> = {
 };
 
 /** Log lines, rendered in batches: a large app prints thousands of them in a moment. */
-export function useLog() {
-  const [lines, setLines] = useState<readonly LogLine[]>([]);
-  const pending = useRef<LogLine[]>([]);
+export function createLog() {
+  const [lines, setLines] = createSignal<readonly LogLine[]>([]);
+  let pending: LogLine[] = [];
+  let timer: number | undefined;
 
-  const add = (line: LogLine) => {
-    pending.current.push(line);
-    if (pending.current.length > 1) return; // a flush is already scheduled
-    setTimeout(() => {
-      const batch = pending.current;
-      pending.current = [];
-      setLines((shown) => [...shown, ...batch]);
+  function add(line: LogLine) {
+    pending.push(line);
+    if (timer !== undefined) return;
+    timer = window.setTimeout(() => {
+      timer = undefined;
+      setLines((shown) => [...shown, ...pending]);
+      pending = [];
     }, FLUSH_MS);
-  };
-  const clear = () => {
-    pending.current = [];
+  }
+
+  function clear() {
+    clearTimeout(timer);
+    timer = undefined;
+    pending = [];
     setLines([]);
-  };
+  }
+
+  onCleanup(() => clearTimeout(timer));
   return { lines, add, clear };
 }
 
-export function LogView({ lines }: { lines: readonly LogLine[] }) {
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    box.current?.scrollTo(0, box.current.scrollHeight);
-  }, [lines]);
-
-  if (lines.length === 0) return null;
-  return (
-    <div
-      ref={box}
-      role="log"
-      aria-label="zsign log"
-      className="mt-5 max-h-80 overflow-auto rounded-xl border border-zinc-200 bg-white p-3 font-mono text-[13px]/relaxed wrap-anywhere dark:border-zinc-800 dark:bg-zinc-900"
-    >
-      {lines.map((line, i) => (
-        <Line key={i} line={line} />
-      ))}
-    </div>
+export function LogView(props: { lines: readonly LogLine[] }) {
+  let box: HTMLDivElement | undefined;
+  createEffect(
+    () => props.lines.length,
+    (length) => {
+      if (length) box?.scrollTo(0, box.scrollHeight);
+    },
   );
-}
 
-function Line({ line }: { line: LogLine }) {
-  return <div className={levelColor[line.level]}>{line.text}</div>;
+  return (
+    <Show when={props.lines.length}>
+      <div
+        ref={box}
+        role="log"
+        aria-label="zsign log"
+        class="mt-5 max-h-80 overflow-auto rounded-xl border border-zinc-200 bg-white p-3 font-mono text-[13px]/relaxed wrap-anywhere dark:border-zinc-800 dark:bg-zinc-900"
+      >
+        <For each={props.lines}>{(line) => <div class={levelColor[line.level]}>{line.text}</div>}</For>
+      </div>
+    </Show>
+  );
 }

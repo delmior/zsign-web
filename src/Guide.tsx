@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import type { JSX } from '@solidjs/web';
 
 export const REPOSITORY = 'https://github.com/delmior/zsign-web';
 const ZSIGN = 'https://github.com/zhlynn/zsign';
 
-const questions: { question: string; answer: ReactNode }[] = [
+const questions = [
   {
     question: 'Is my certificate uploaded to a server?',
     answer:
@@ -49,9 +49,9 @@ const questions: { question: string; answer: ReactNode }[] = [
 /** The text below the form. It is part of the built HTML, so it can be read without running any code. */
 export function Guide() {
   return (
-    <div className="mt-14 grid gap-10 leading-relaxed">
+    <div class="mt-14 grid gap-10 leading-relaxed">
       <Section title="How to sign an IPA file">
-        <ol className="grid list-decimal gap-2 pl-6">
+        <ol class="grid list-decimal gap-2 pl-6">
           <li>Choose the app, an .ipa file.</li>
           <li>Choose your certificate, a .p12 file, and enter its password.</li>
           <li>
@@ -63,7 +63,7 @@ export function Guide() {
       </Section>
 
       <Section title="What you need">
-        <ul className="grid list-disc gap-2 pl-6">
+        <ul class="grid list-disc gap-2 pl-6">
           <li>
             <strong>A certificate with its private key (.p12).</strong> On a Mac, export it from Keychain Access.
           </li>
@@ -89,7 +89,7 @@ export function Guide() {
       </Section>
 
       <Section title="What it can do">
-        <ul className="grid list-disc gap-2 pl-6">
+        <ul class="grid list-disc gap-2 pl-6">
           <li>Sign an app together with its frameworks and extensions.</li>
           <li>Change the bundle ID, name, version and minimum iOS version.</li>
           <li>Inject and remove dylibs.</li>
@@ -102,7 +102,7 @@ export function Guide() {
       </Section>
 
       <Section title="Limits">
-        <ul className="grid list-disc gap-2 pl-6">
+        <ul class="grid list-disc gap-2 pl-6">
           <li>
             The unpacked app has to fit in memory. A 620 MB IPA took about 20 seconds in Chrome on a Mac. Apps of
             several gigabytes may fail, and phones have less memory than computers.
@@ -114,14 +114,14 @@ export function Guide() {
 
       <Section title="Questions and answers">
         {questions.map(({ question, answer }) => (
-          <div key={question}>
-            <h3 className="font-semibold">{question}</h3>
+          <div>
+            <h3 class="font-semibold">{question}</h3>
             <p>{answer}</p>
           </div>
         ))}
       </Section>
 
-      <footer className="border-t border-zinc-200 pt-6 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+      <footer class="border-t border-zinc-200 pt-6 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
         <p>
           zsign web is an unofficial web version of <Link href={ZSIGN}>zsign</Link> by zhlynn. It is not affiliated with
           Apple. <Link href={REPOSITORY}>Source code on GitHub</Link>.
@@ -131,19 +131,19 @@ export function Guide() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section(props: { title: string; children: JSX.Element }) {
   return (
-    <section className="grid gap-3">
-      <h2 className="text-xl font-bold">{title}</h2>
-      {children}
+    <section class="grid gap-3">
+      <h2 class="text-xl font-bold">{props.title}</h2>
+      {props.children}
     </section>
   );
 }
 
-function Link({ href, children }: { href: string; children: ReactNode }) {
+function Link(props: { href: string; children: JSX.Element }) {
   return (
-    <a href={href} className="text-blue-700 underline underline-offset-2 dark:text-blue-400">
-      {children}
+    <a href={props.href} class="text-blue-700 underline underline-offset-2 dark:text-blue-400">
+      {props.children}
     </a>
   );
 }
